@@ -1,0 +1,49 @@
+{
+    "manifest_version": 3,
+    "name": "Safty",
+    "version": "1.0.0",
+    "description": "Safty helps users browse more securely by detecting fraud risks, phishing pages, and suspicious form activity.",
+    "icons": {
+        "16": "public/icons/safty16.png",
+        "48": "public/icons/safty48.png",
+        "128": "public/icons/safty128.png"
+    },
+    "action": {
+        "default_title": "Safty",
+        "default_popup": "src/popup/popup.html",
+        "default_icons": {
+            "16": "public/icons/safty16.png",
+            "48": "public/icons/safty48.png",
+            "128": "public/icons/safty128.png"
+        }
+    },
+    "background": {
+        "service_worker": "src/background/serviceWorker.js",
+        "type": "module"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://web.whatsapp.com/*"
+            ],
+            "js": [
+                "src/content/index.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "permissions": [
+        "storage",
+        "activeTab",
+        "tabs",
+        "scripting",
+        "notifications",
+        "alarms",
+        "downloads",
+        "declarativeNetRequest"
+    ],
+    "host_permissions": [
+        "https://*/*",
+        "http://*/*"
+    ]
+}

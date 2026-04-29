@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "checkJs": true,
+    "types": ["chrome-types"],
+    "jsx": "react-jsx"
+  },
+  "include": ["src/**/*"]
+}
